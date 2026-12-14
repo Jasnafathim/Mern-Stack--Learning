@@ -1,4 +1,4 @@
-## MERN Stack Learning
+# MERN Stack Learning
 
 Welcome to my **MERN Stack Learning Repository!**
 
