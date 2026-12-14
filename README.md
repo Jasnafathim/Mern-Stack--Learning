@@ -1,4 +1,4 @@
-# MERN Stack Learning
+## MERN Stack Learning
 
 Welcome to my **MERN Stack Learning Repository!**
 
@@ -94,9 +94,9 @@ Mern-Stack--Learning/
 ```
 
 ## Connect with Me
-- LinkedIn: [![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/jasnafathim/)
-- Medium: [![Medium](https://img.shields.io/badge/Medium-black?style=flat&logo=medium)](https://medium.com/@jasnafathim/)
-- Github: [![GitHub](https://img.shields.io/badge/GitHub-black?style=flat&logo=github)](https://github.com/Jasnafathim/)
+- [![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/jasnafathim/)
+- [![Medium](https://img.shields.io/badge/Medium-black?style=flat&logo=medium)](https://medium.com/@jasnafathim/)
+- [![GitHub](https://img.shields.io/badge/GitHub-black?style=flat&logo=github)](https://github.com/Jasnafathim/)
 
 ---
 
