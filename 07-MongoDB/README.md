@@ -15,54 +15,135 @@ Main Features:
 
 **Example**, in a student management system, MongoDB can store student details such as name, age, and course in a document.
 
+Data in MongoDB is organized in three levels:
+
+- Database holds collections
+- Collection holds documents (similar to a table)
+- Document is a single record made of field and value pairs
+
 ```json
 {
   "name": "Jasna",
   "age": 26,
-  "course": "Mern Stack"
+  "course": "Mern Stack",
+  skills: ["HTML", "JavaScript", "Nodejs"]
 }
 ```
+To work with MongoDB, you will mostly use three tools:
 
-Difference Between MongoDB and SQL
+- **MongoDB Atlas** is the cloud service that hosts your database online, with a free tier for learning.
 
-Introduction:
+- **MongoDB Shell (mongosh)** is the command-line tool for running queries and commands.
 
-MongoDB and SQL are used to store and manage data, but they follow different approaches. SQL databases are relational databases that store data in tables with rows and columns, whereas MongoDB is a NoSQL database that stores data in flexible, JSON-like documents. SQL uses a fixed schema, while MongoDB supports a flexible schema.
+- **MongoDB Compass** is the graphical app for viewing and managing data visually.
 
-Differences:
+| Tool | What it is | Where it runs |
+|------|------------|---------------|
+| **MongoDB Atlas** | Cloud-hosted MongoDB database service | Online (AWS, Azure, Google Cloud) |
+| **MongoDB Shell (mongosh)** | Command-line tool to run MongoDB commands | Terminal |
+| **MongoDB Compass** | GUI app to view and manage data visually | Local computer |
 
-MongoDB
+Atlas hosts the database, while Shell and Compass are two ways to work with it. Both can connect to a local database or an Atlas one.
 
-SQL
+### 1. MongoDB Atlas
 
-NoSQL database
+A fully managed cloud database service from MongoDB. No server needs to be installed or maintained manually.
 
-Relational database
+**Key features**
 
-Stores data in documents
+* Free tier (M0 cluster) for learning and small projects
+* Automatic backups, security, and scaling
+* Accessible from anywhere with a connection string
+* Built-in tools for browsing data, monitoring, and search
 
-Stores data in tables
+**Getting started**
 
-Uses collections
+1. Create a free account at [mongodb.com/atlas](https://www.mongodb.com/atlas).
+2. Create a free cluster (M0).
+3. Create a **database user** (username and password).
+4. Under **Network Access**, add the current IP address (or `0.0.0.0/0` for testing only).
+5. Click **Connect** and copy the connection string.
 
-Uses tables
+```text
+mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/school
+```
 
-Supports flexible schema
+### 2. MongoDB Shell (mongosh)
 
-Uses predefined schema
+A command-line interface for connecting to MongoDB and running commands and JavaScript.
 
-Stores data in BSON format
+```bash
+# Local database
+mongosh
 
-Stores data in rows and columns
+# Atlas
+mongosh "mongodb+srv://cluster0.xxxxx.mongodb.net/school" --username <username>
+```
+**Useful for**
 
-Uses MongoDB Query Language (MQL)
+* Running queries and CRUD commands quickly
+* Writing scripts and automating tasks
+* Learning MongoDB command syntax
 
-Uses Structured Query Language (SQL)
+### 3. MongoDB Compass
 
-Supports horizontal scaling
+A graphical tool for working with data without typing every command.
 
-Traditionally supports vertical scaling
+* **Local connection:** `mongodb://localhost:27017`
+* **Atlas connection:** paste the Atlas connection string and click **Connect**
 
-Example: MongoDB
+**Features**
 
-Examples: MySQL, Oracle, PostgreSQL
+* Browse databases, collections, and documents
+* Insert, edit, and delete documents with forms
+* Build queries with filters
+* Create indexes and view their performance
+* Build aggregation pipelines visually
+* Use the built-in **MongoDB Shell** panel for commands
+
+### Which tool to use?
+
+* **Atlas** for a cloud database for projects or deployment
+* **Shell** for practicing commands and writing scripts
+* **Compass** for viewing data visually, especially for beginners
+
+## MongoDB Commands
+
+MongoDB commands are instructions we type in the MongoDB Shell (mongosh) to work with a database. With them we can create databases and collections, add, read, update and delete data, filter results, and speed up searches
+
+1. show databases
+
+Lists all the databases on the connected MongoDB server, along with the size of each one on disk. It is the same as show dbs, which is the shorter form.
+
+```bash
+show databases
+```
+admin     0 B
+local     0 B
+
+2. use admin
+
+Switches to the existing admin database.
+
+```bash
+use school
+```
+Switches to school. Since it isn't in list, MongoDB doesn't create it yet. Make school appear -add data, then check again.
+
+## Collection Commands
+
+A collection is a group of documents inside a database, similar to a table in SQL. Before running these, select a database.
+
+1. show collections
+
+Lists all collections in the current database. If the database has no collections, nothing is printed. show tables does the same thing.
+
+2. db.createCollection()
+
+Creates a new, empty collection.
+
+```bash
+db.createCollection('<collection_name>')
+
+db.createCollection('students')
+```
