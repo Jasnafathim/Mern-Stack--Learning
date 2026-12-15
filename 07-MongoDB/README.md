@@ -23,9 +23,9 @@ Data in MongoDB is organized in three levels:
 
 ```json
 {
-  "name": "Jasna",
-  "age": 26,
-  "course": "Mern Stack",
+  name: "Jasna",
+  age: 26,
+  course: "Mern Stack",
   skills: ["HTML", "JavaScript", "Nodejs"]
 }
 ```
@@ -109,35 +109,93 @@ A graphical tool for working with data without typing every command.
 
 ## MongoDB Commands
 
-MongoDB commands are instructions we type in the MongoDB Shell (mongosh) to work with a database. With them we can create databases and collections, add, read, update and delete data, filter results, and speed up searches
+MongoDB commands are instructions we type in the MongoDB Shell (`mongosh`) to work with a database. With them we can create databases and collections, add, read, update and delete data, filter results, and speed up searches.
 
-1. show databases
+### 1. show databases
 
-Lists all the databases on the connected MongoDB server, along with the size of each one on disk. It is the same as show dbs, which is the shorter form.
+Lists all the databases on the connected MongoDB server, along with the size of each one on disk. It is the same as `show dbs`, which is the shorter form.
 
-```bash
+```js
 show databases
 ```
+
+**Output:**
+
+```text
 admin     0 B
 local     0 B
+```
 
-2. use admin
+### 2. use admin
 
-Switches to the existing admin database.
+Switches to the existing `admin` database.
 
-```bash
+```js
+use admin
+```
+
+**Output:**
+
+```text
+switched to db admin
+```
+
+### 3. use school
+
+Switches to `school`. Since it isn't in the list, MongoDB doesn't create it yet. It is created only when you add data.
+
+```js
 use school
 ```
-Switches to school. Since it isn't in list, MongoDB doesn't create it yet. Make school appear -add data, then check again.
+
+To make `school` appear, add data and check again:
+
+```js
+db.students.insertOne({ name: 'jasna', age: 26, position: 'trainee' })
+show databases
+```
+
+**Output:**
+
+```text
+admin     0 B
+local     0 B
+school   8.00 KiB
+```
 
 ## Collection Commands
 
-A collection is a group of documents inside a database, similar to a table in SQL. Before running these, select a database.
+A collection is a group of documents inside a database, similar to a table in SQL. Before running these, select a database with `use school`.
 
-1. show collections
+### 1. show collections
 
-Lists all collections in the current database. If the database has no collections, nothing is printed. show tables does the same thing.
+Lists all collections in the current database. If the database has no collections, nothing is printed. `show tables` does the same thing.
 
+```js
+show collections
+```
+
+### 2. db.createCollection()
+
+Creates a new, empty collection.
+
+**Syntax:**
+
+```js
+db.createCollection('<collection_name>')
+```
+
+**Example:**
+
+```js
+db.createCollection('students')
+```
+
+**Output:**
+
+```text
+{ ok: 1 }
+```
 2. db.createCollection()
 
 Creates a new, empty collection.
