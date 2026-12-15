@@ -196,12 +196,4 @@ db.createCollection('students')
 ```text
 { ok: 1 }
 ```
-2. db.createCollection()
 
-Creates a new, empty collection.
-
-```bash
-db.createCollection('<collection_name>')
-
-db.createCollection('students')
-```
