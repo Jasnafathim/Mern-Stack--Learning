@@ -67,6 +67,128 @@ Edits made in DevTools are temporary. They disappear when you refresh the page.
 
 A tag usually has an opening and closing part: `<p>Hello</p>`. Some tags are self-closing, like `<img>` and `<br>`.
 
+## HTML Attributes
+
+An attribute is extra information added to an HTML tag, written as a name and value like `href="https://example.com"`, that changes how the element behaves or looks.
+
+### Syntax
+
+Attributes go inside the **opening tag**, as `name="value"`.
+
+```html
+<a href="https://www.google.com">Google</a>
+```
+
+Here `href` is the attribute name and `"https://www.google.com"` is its value.
+
+### Rules
+
+- Always written in the opening tag, never in the closing tag.
+- Written as `name="value"`, with the value in quotes.
+- An element can have more than one attribute, separated by spaces.
+- Names are not case-sensitive, but lowercase is the standard.
+
+```html
+<img src="cat.jpg" alt="A cat" width="300" height="200">
+```
+
+### Common attributes
+
+| Attribute | Used with | Purpose |
+|-----------|-----------|---------|
+| `href` | `<a>` | Link destination |
+| `src` | `<img>`, `<script>` | Path of the file to load |
+| `alt` | `<img>` | Text shown if the image fails to load |
+| `width` / `height` | `<img>`, `<table>` | Size of the element |
+| `title` | Any element | Tooltip text shown on hover |
+| `style` | Any element | Inline CSS styling |
+| `target` | `<a>` | Where to open the link (`_blank` = new tab) |
+| `lang` | `<html>` | Language of the page |
+
+### Global attributes
+
+These work on almost every HTML element.
+
+| Attribute | Purpose |
+|-----------|---------|
+| `id` | Unique name for one element |
+| `class` | Group name, can be shared by many elements |
+| `style` | Inline CSS |
+| `title` | Tooltip text |
+| `hidden` | Hides the element |
+| `data-*` | Stores custom data |
+
+```html
+<p id="intro" class="text" style="color: blue;" title="Intro paragraph">Hello</p>
+```
+
+### `id` vs `class`
+
+| `id` | `class` |
+|------|---------|
+| Must be unique on the page | Can be used on many elements |
+| One id per element | An element can have several classes |
+| Used in CSS as `#name` | Used in CSS as `.name` |
+
+### Boolean attributes
+
+Some attributes have no value. If they are present, they are "on".
+
+```html
+<input type="text" required disabled>
+<button disabled>Can't click</button>
+```
+
+Examples: `required`, `disabled`, `readonly`, `checked`, `hidden`.
+
+## HTML Comments
+
+A comment is a note written inside HTML code. The browser ignores it, so it is not shown on the page. Comments help explain code, organize sections, and temporarily hide code.
+
+### Syntax
+
+```html
+<!-- This is a comment -->
+```
+
+A comment starts with `<!--` and ends with `-->`.
+
+### Single-line comment
+
+```html
+<!-- Main heading of the page -->
+<h1>Welcome</h1>
+```
+
+### Multi-line comment
+
+```html
+<!--
+  This is a comment
+  that spans multiple lines.
+-->
+<p>Hello, World!</p>
+```
+
+### Hiding code temporarily
+
+Wrapping code in a comment stops the browser from displaying it, without deleting it.
+
+```html
+<p>This paragraph is visible.</p>
+<!-- <p>This paragraph is hidden.</p> -->
+```
+
+### Marking sections
+
+```html
+<!-- Header section -->
+<header>...</header>
+
+<!-- Footer section -->
+<footer>...</footer>
+```
+
 ### Basic template
 
 ```html
@@ -129,16 +251,112 @@ The `<p>` tag defines a paragraph. Browsers add space above and below it.
 <p>This is another paragraph.</p>
 ```
 
-**Related tags:**
+## Formatting Elements
+
+Formatting elements are HTML tags that change how text looks or give it extra meaning, such as bold, italic or highlighted.
+
+| Tag | Purpose |
+|-----|---------|
+| `<b>` | Bold text (no extra importance) |
+| `<strong>` | Important text |
+| `<i>` | Italic text (no extra emphasis) |
+| `<em>` | Emphasized text |
+| `<u>` | Underlined text |
+| `<mark>` | Highlighted text |
+| `<small>` | Smaller text |
+| `<del>` | Deleted (strikethrough) text |
+| `<ins>` | Inserted (underlined) text |
+| `<sub>` | Subscript |
+| `<sup>` | Superscript |
+
+### Example
 
 ```html
-<br>                 <!-- line break -->
-<hr>                 <!-- horizontal line -->
-<strong>Bold</strong> <!-- important text -->
-<em>Italic</em>       <!-- emphasized text -->
+<p>This is <b>bold</b> and this is <strong>important</strong>.</p>
+<p>This is <i>italic</i> and this is <em>emphasized</em>.</p>
+<p>This is <mark>highlighted</mark> text.</p>
+<p>Price: <del>$100</del> <ins>$80</ins></p>
+<p>Water is H<sub>2</sub>O and 2<sup>3</sup> = 8.</p>
 ```
 
-Extra spaces and line breaks in your HTML code are collapsed into a single space by the browser.
+### `<b>` vs `<strong>`, `<i>` vs `<em>`
+
+- `<b>` and `<i>` only change the **look**.
+- `<strong>` and `<em>` also add **meaning**, so screen readers and search engines treat the text as important or emphasized.
+- Prefer `<strong>` and `<em>` when the text really matters.
+
+- Formatting tags style text or add meaning to it.
+- They are inline elements, so they stay inside the line of text.
+- For heavy styling, use CSS instead of formatting tags.
+
+## HTML Quotation and Citation
+
+These elements mark quoted text, abbreviations, contact details and the title of a work, so the browser and screen readers understand what each part means.
+
+| Tag | Purpose |
+|-----|---------|
+| `<blockquote>` | Long quotation (block, indented by default) |
+| `<q>` | Short inline quotation (browser adds quote marks) |
+| `<abbr>` | Abbreviation or acronym |
+| `<address>` | Contact information for the author or owner |
+| `<cite>` | Title of a creative work (book, movie, song, etc.) |
+| `<bdo>` | Overrides the text direction |
+
+### `<blockquote>`
+
+Used for a longer quote taken from another source. The `cite` attribute holds the source URL (not shown on the page).
+
+```html
+<blockquote cite="https://www.example.com/source">
+  The only way to learn programming is by writing code.
+</blockquote>
+```
+
+### `<q>`
+
+Used for a short quote inside a sentence. The browser adds the quotation marks automatically.
+
+```html
+<p>She said, <q>HTML is easy to learn.</q></p>
+```
+
+### `<abbr>`
+
+Marks an abbreviation. The `title` attribute shows the full form when you hover over it.
+
+```html
+<p><abbr title="HyperText Markup Language">HTML</abbr> is the structure of a web page.</p>
+```
+
+### `<address>`
+
+Defines contact information. Browsers show it in italics.
+
+```html
+<address>
+  Written by Asha.<br>
+  Email: <a href="mailto:asha@example.com">asha@example.com</a><br>
+  Thrissur, Kerala
+</address>
+```
+
+### `<cite>`
+
+Marks the title of a work, such as a book, movie or article. It is shown in italics.
+
+```html
+<p><cite>The Alchemist</cite> is a popular novel.</p>
+```
+
+### `<bdo>`
+
+"Bi-directional override" reverses the text direction using `dir="rtl"` (right to left) or `dir="ltr"`.
+
+```html
+<bdo dir="rtl">Hello World</bdo>
+```
+
+Output: `dlroW olleH`
 
 ## Links
 
@@ -206,11 +424,15 @@ Always write a meaningful `alt` text.
 ## Lists
 
 - HTML lists allow web developers to group a set of related items in lists.
-- There are three main types of lists in HTML: unordered lists (<ul>), ordered lists (<ol>), and description lists (<dl>).
+- There are three main types of lists in HTML:
+  
+  1. Unordered lists (`<ul>`)
+  2. Ordered lists (`<ol>`)
+  3. Description lists (`<dl>`)
 
 ### Unordered list (bullets)
 
-- An unordered list starts with the <ul> tag. Each list item starts with the <li> tag.
+- An unordered list starts with the `<ul>` tag. Each list item starts with the `<li>` tag.
 - The list items will be marked with bullets (small black circles) by default
 
 ```html
@@ -223,7 +445,7 @@ Always write a meaningful `alt` text.
 
 ### Ordered list (numbers)
 
-- An ordered list starts with the <ol> tag. Each list item starts with the <li> tag.
+- An ordered list starts with the `<ol>` tag. Each list item starts with the `<li>` tag.
 - The list items will be marked with numbers by default.
 
 ```html
@@ -239,7 +461,7 @@ Useful attributes: `<ol type="A">` (letters) and `<ol start="5">` (start at 5).
 ### Description list
 
 - A description list defines terms, and a description of each term.
-- The <dl> tag defines the description list, the <dt> tag defines the term (name), and the <dd> tag describes each term
+- The `<dl>` tag defines the description list, the `<dt>` tag defines the term (name), and the `<dd>` tag describes each term
 
 ```html
 <dl>
@@ -306,6 +528,10 @@ Tables display data in rows and columns.
 | `<td>` | Data cell |
 
 **Merging cells:**
+
+- colspan:- makes a table cell stretch across multiple columns, e.g. `<td colspan="2">` takes the width of two columns.
+
+- rowspan:- makes a table cell stretch across multiple rows, e.g. `<td rowspan="2">` takes the height of two rows.
 
 ```html
 <td colspan="2">Spans 2 columns</td>
